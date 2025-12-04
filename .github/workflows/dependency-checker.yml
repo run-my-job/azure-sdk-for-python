@@ -3,11 +3,11 @@ name: Check the dependencies for major version updates in azure-ai-ml
 on:
   schedule:
     - cron: "0 0,12 * * *"  # Runs at 00:00 and 12:00 UTC
-  workflow_dispatch:         # Optional manual trigger
+  workflow_dispatch: null    # Optional manual trigger
 
 jobs:
   build-and-test:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v2
 
@@ -15,7 +15,7 @@ jobs:
         uses: actions/setup-python@v4
         with:
           python-version: 3.11
-        
+
       - name: Install Dependencies
         run: pip install packaging==25.0 requests==2.32.4
 

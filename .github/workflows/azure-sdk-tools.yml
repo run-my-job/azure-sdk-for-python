@@ -1,15 +1,15 @@
 name: Test Azure SDK Tools
 
 on:
-  workflow_dispatch:
+  workflow_dispatch: null
   pull_request:
-    branches: [ main ]
+    branches: [main]
     paths:
       - "tools/azure-sdk-tools/**"
 
 jobs:
   build-and-test:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v2
 

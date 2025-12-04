@@ -10,7 +10,8 @@ on:
   # synchronize is the pull_request_target event when changes are pushed
   # pull request merged is the closed event with github.event.pull_request.merged = true
   pull_request_target:
-    types: [closed, labeled, opened, reopened, review_requested, synchronize, unlabeled]
+    types: [closed, labeled, opened, reopened, review_requested, synchronize, 
+          unlabeled]
 
 # This removes all unnecessary permissions, the ones needed will be set below.
 # https://docs.github.com/en/actions/security-guides/automatic-token-authentication#permissions-for-the-github_token
@@ -28,19 +29,22 @@ jobs:
       # For OIDC auth
       id-token: write
       contents: read
-    name: Handle ${{ github.event_name }} ${{ github.event.action }} event with azure login
-    runs-on: ubuntu-latest
+    name: Handle ${{ github.event_name }} ${{ github.event.action }} event with 
+      azure login
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: 'Az CLI login'
         uses: azure/login@v2
-        if: ${{ github.event_name == 'issues' && github.event.action == 'opened' }}
+        if: ${{ github.event_name == 'issues' && github.event.action == 'opened'
+          }}
         with:
-            client-id: a6dd2dfe-7352-41a7-9020-05301c3bca1a
-            tenant-id: 72f988bf-86f1-41af-91ab-2d7cd011db47
-            allow-no-subscriptions: true
+          client-id: a6dd2dfe-7352-41a7-9020-05301c3bca1a
+          tenant-id: 72f988bf-86f1-41af-91ab-2d7cd011db47
+          allow-no-subscriptions: true
 
       - name: 'Run Azure CLI commands'
-        if: ${{ github.event_name == 'issues' && github.event.action == 'opened' }}
+        if: ${{ github.event_name == 'issues' && github.event.action == 'opened'
+          }}
         run: |
           LABEL_SERVICE_API_KEY=$(az keyvault secret show \
             --vault-name issue-labeler \
